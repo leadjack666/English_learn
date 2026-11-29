@@ -27,10 +27,11 @@ elif st_m == "2":
         word_list2 = words.pick(words.load_words("mistake.txt"), int(num//2))
         for item in word_list2:
             word_list.append(item)   
-score,wrong_list,correct_rate = quiz.run_quiz(word_list)
+score,wrong_list,correct_rate,timee = quiz.run_quiz(word_list)
 print(f"得分：{score}")
 print(f"错误列表：{wrong_list}")
 print(f"正确率：{correct_rate}")
+print(f"时间：{timee}s")
 mistakess = list(dict.fromkeys(mistakess + wrong_list))
 mistakes.save_mistakes("mistake.txt",mistakess)
 if len(wrong_list) > 0:

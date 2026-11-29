@@ -1,3 +1,4 @@
+import time
 __all__ = ["run_quiz"] 
 
 #用来判断单词是否写对，给run_quiz调用
@@ -14,7 +15,8 @@ def ask_once(word :tuple[str,str])->bool:
 
 #传进单词表，问答的核心程序，依次返回正确数，错题表和准确率 
 def run_quiz(word_list)-> tuple[int, list[tuple[str, str]], float]:
-    """依次提问，返回 (正确数, 错题表, 准确率)。"""
+    start_time=time.perf_counter()
+    """依次提问，返回 (正确数, 错题表, 准确率,时间)。"""
     total = len(word_list)
     if total==0 :
         raise ValueError("word_list不能为空")
@@ -28,9 +30,10 @@ def run_quiz(word_list)-> tuple[int, list[tuple[str, str]], float]:
             right_cnt+=1
         else:
             wrong_list.append((eng,chn))
-
-    return right_cnt,wrong_list,right_cnt/total
-
+    end_time=time.perf_counter()
+    seconds = round(end_time - start_time, 1)
+    return right_cnt,wrong_list,right_cnt/total,seconds
+    
 if  __name__=="__main__" :
     demo = [("apple", "苹果"), ("banana", "香蕉")]
     print(run_quiz(demo))
