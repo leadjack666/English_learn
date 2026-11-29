@@ -3,7 +3,7 @@ import random
 def load_words(path):
     result_list=[]
     try:
-        with open(path,"r",encoding="utf-8") as f:
+        with open(path,"r",encoding="utf-8-sig") as f:
             
             for line in f:
                 partss=line.strip().split()
