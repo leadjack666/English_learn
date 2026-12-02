@@ -6,7 +6,7 @@ import socket #仅仅用来设置底层socket选项，开发用不上
 #全局集合，自动去重，保存所有在线玩家的stream_writer对象，，用于广播消息
 connected_clients = set()
 
-async def handle_client(reader:asyncio.StreamRSeader,writer:asyncio.StreamWriter):
+async def handle_client(reader:asyncio.StreamReader,writer:asyncio.StreamWriter):
     addr = writer.get_extra_info("peername")
     print(f"新玩家接入：{addr},kskbl")
 
@@ -30,6 +30,7 @@ async def handle_client(reader:asyncio.StreamRSeader,writer:asyncio.StreamWriter
 
             if msg["type"] == "ready":
                 resp = {"type":"notify","txt":"已就绪，等待对手"}
+                
             else:
                 resp = {"type":"notify","txt":"未知消息类型"}
                 
@@ -60,4 +61,6 @@ async def main_server():
 
     async with server:
         await server.serve_forever()
-                
+
+if __name__ == "__main__":
+    asyncio.run(main_server())                
